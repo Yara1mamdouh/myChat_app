@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>myChat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="auth-page" class="auth-page">
+    <div class="auth-box">
+      <h1>myChat</h1>
+      <form id="login-form">
+        <h2>Log in</h2>
+        <input type="email" name="email" placeholder="Email" aria-label="Email" required>
+        <input type="password" name="password" placeholder="Password" aria-label="Password" required>
+        <button type="submit">Log in</button>
+      </form>
+      <form id="register-form">
+        <h2>Create an account</h2>
+        <input type="text" name="username" placeholder="Username" aria-label="Username" minlength="3" required>
+        <input type="email" name="email" placeholder="Email" aria-label="Email" required>
+        <input type="password" name="password" placeholder="Password" aria-label="Password" minlength="6" required>
+        <button type="submit">Create account</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="chat-page" class="chat-page" hidden>
+    <aside class="sidebar">
+      <div class="me">
+        <strong id="my-name"></strong>
+        <button id="logout" type="button">Log out</button>
+      </div>
+      <form id="room-form">
+        <input type="text" name="name" placeholder="New room name" aria-label="New room name" minlength="3" required>
+        <input type="text" name="description" placeholder="Description (optional)" aria-label="Description">
+        <label><input type="checkbox" name="isPrivate"> Private room</label>
+        <button type="submit">Create room</button>
+      </form>
+      <h2>Rooms</h2>
+      <ul id="rooms-list"></ul>
+      <p id="online-status"></p>
+    </aside>
+
+    <section class="chat">
+      <p id="no-room">Choose a room to start chatting.</p>
+      <div id="room-view" class="room-view" hidden>
+        <h1 id="room-name"></h1>
+        <ul id="messages-list"></ul>
+        <p id="typing"></p>
+        <form id="message-form">
+          <input type="text" name="text" placeholder="Write a message" aria-label="Message" maxlength="5000" autocomplete="off" required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <p id="notice" role="alert" hidden></p>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
